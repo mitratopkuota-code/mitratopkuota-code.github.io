@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mitratopkuota_code.twa",
+        "sha256_cert_fingerprints": ["EE:6B:5C:F1:7C:BD:4B:16:8B:74:AF:72:64:F7:23:01:FD:E1:F4:EB:F1:70:50:36:32:5F:E7:9B:19:84:8F:A8"]
+      }
+    }]
