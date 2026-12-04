@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Mitratop Kuota</title>
+
+  <!-- Konfigurasi PWA / WBA -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mitratop Kuota">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2211/2211093.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --my-color: #2563eb;
+      --bg-main: #dbeafe;
+      --active-banner-bg: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+      --active-banner-chip: #f1f5f9;
+      --text-main: #0f172a;
+      --card-bg: #ffffff;
+      --card-text: #1e293b;
+      --sub-text: #475569;
+      --box-topup-bg: #f1f5f9;
+      --transition-smooth: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      background: var(--bg-main) !important;
+      font-family: 'Lexend Deca', sans-serif;
+      color: var(--text-main);
+    }
+
+    header, nav:not(.ppob-bottom-nav), footer, aside,
+    .header, .navbar, .sidebar, .footer, .post-header, .post-footer,
+    .blog-feeds, .comments, #comments, .widget-area, .column-left, .column-right {
+      display: none !important;
+    }
+
+    #auto-dimmer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0);
+      pointer-events: none;
+      z-index: 99999;
+      transition: background-color 0.25s ease;
+    }
+
+    #ppob-auth-gate {
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(160deg, #1d4ed8 0%, #2563eb 45%, #dbeafe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .ppob-auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .ppob-auth-brand {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .ppob-auth-brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 8px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ppob-auth-brand h4 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .ppob-auth-brand p {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .ppob-auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ppob-auth-tab {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .ppob-auth-tab.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .ppob-field-group {
+      margin-bottom: 12px;
+    }
+
+    .ppob-field-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .ppob-input-control {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .ppob-input-control:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .ppob-btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .ppob-btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .ppob-shell-full {
+      display: none;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-bottom: 84px;
+      min-height: 100vh;
+      background: var(--active-banner-bg);
+    }
+
+    .ppob-shell-full.active {
+      display: block;
+    }
+
+    .fixed-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: var(--my-color);
+      z-index: 10000;
+      padding: 14px 16px 18px 16px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .branding h5 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .membership-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 3px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .membership-badge i.fa-crown {
+      color: #fef08a;
+      margin-right: 5px;
+    }
+
+    .btn-light-toggle, .btn-notif-top {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .header-kobodeveloper-x1 {
+      background: var(--my-color);
+      padding: 4px 14px 18px 14px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14);
+    }
+
+    .kobodeveloper-box-topup {
+      background: var(--box-topup-bg);
+      border-radius: 18px;
+      margin-top: 10px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .saldo-poin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .kobodeveloper-sal {
+      background: #ffffff;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      cursor: pointer;
+    }
+
+    .kobodeveloper-sal img {
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+    }
+
+    .textsal h5 {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sub-text);
+      margin: 0 0 0 6px;
+    }
+
+    #kobodeveloper_saldo, #kobodeveloper_poin {
+      font-size: 13.5px;
+      color: var(--card-text);
+      margin: 6px 0 0 0;
+      font-weight: 800;
+    }
+
+    .kobodeveloper-grid4 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .button {
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--card-text);
+    }
+
+    .button img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .section-shell {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px;
+      background: var(--active-banner-bg);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .section-shell-inner {
+      background: var(--active-banner-chip);
+      border-radius: 16px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .kobodeveloper-grid3 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 8px;
+    }
+
+    .agen-plain-btn {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 11px;
+      width: 100%;
+      padding: 8px 3px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .agen-plain-btn.tone-1 { background: #eff6ff; border-color: #bfdbfe; }
+    .agen-plain-btn.tone-2 { background: #f0fdf4; border-color: #bbf7d0; }
+    .agen-plain-btn.tone-3 { background: #fffbeb; border-color: #fde68a; }
+
+    .large-banner-shell {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--active-banner-bg);
+      border-radius: 28px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .referral-banner-slide {
+      display: none;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    .referral-banner-slide.active {
+      display: block;
+    }
+
+    .kobodeveloper-capt {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 10px 2px;
+    }
+
+    .kobodeveloper-list2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 6px;
+    }
+
+    .button2 {
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-icon-box {
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px -3px rgba(15, 23, 42, 0.08);
+    }
+
+    .button2:nth-child(4n+2) .menu-icon-box { background: #f0fdf4; border-color: #bbf7d0; }
+    .button2:nth-child(4n+3) .menu-icon-box { background: #fffbeb; border-color: #fde68a; }
+
+    .menu-icon-box img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .button2 p {
+      font-size: 10.5px;
+      margin: 5px 0 0 0;
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    #ppob-panel-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150000;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    #ppob-panel-overlay.show {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .ppob-panel-sheet {
+      background: #f8fafc;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      height: 88vh;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .ppob-modal-header-sticky {
+      background: #ffffff;
+      padding: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .ppob-hp-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #2563eb;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .ppob-hp-input {
+      border: none;
+      background: #ffffff;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .ppob-provider-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #dbeafe;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .ppob-subcat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 8px;
+      scrollbar-width: none;
+    }
+
+    .ppob-subcat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ppob-subcat-pill {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .ppob-subcat-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .ppob-panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 28px 14px;
+    }
+
+    .ppob-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .ppob-product-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .ppob-prod-code {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .ppob-prod-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .ppob-prod-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    .ppob-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px 4px;
+      z-index: 10200;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .ppob-nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .ppob-nav-btn.active {
+      color: #2563eb;
+    }
+
+    .swal2-container {
+      z-index: 200000 !important;
+    }
+  </style>
+
+  <script>
+    const GS_URL = "https://script.google.com/macros/s/AKfycby-oNCWsixpwz_ZpklzFZl8JInLk3jrs8p2lxL6NvgxHsjj-A4VbvpO5NHVCkDOKOpn/exec";
+    const SW_URL = "./sw.js";
+  </script>
+</head>
+
+<body>
+  <div id="auto-dimmer-overlay"></div>
+
+  <div id="ppob-auth-gate">
+    <div class="ppob-auth-card">
+      <div class="ppob-auth-brand">
+        <div class="ppob-auth-brand-badge"><i class="fa-solid fa-bolt"></i></div>
+        <h4>Mitratop Kuota</h4>
+        <p>Masuk atau daftar akun member untuk melanjutkan</p>
+      </div>
+
+      <div class="ppob-auth-tabs">
+        <button type="button" id="tab-login" class="ppob-auth-tab active" onclick="gantiTabAuth('login')">Masuk</button>
+        <button type="button" id="tab-register" class="ppob-auth-tab" onclick="gantiTabAuth('register')">Daftar Akun</button>
+      </div>
+
+      <form id="form-login-member" onsubmit="submitLoginMember(event)">
+        <div class="ppob-field-group">
+          <label for="login-no-hp">Nomor HP Terdaftar</label>
+          <input type="text" inputmode="numeric" id="login-no-hp" class="ppob-input-control" placeholder="Contoh: 081234567890" required>
+        </div>
+        <div class="ppob-field-group">
+          <label for="login-pin">PIN / Kata Sandi</label>
+          <input type="password" id="login-pin" class="ppob-input-control" placeholder="Masukkan PIN atau sandi" required>
+        </div>
+        <button type="submit" class="ppob-btn-primary">Masuk ke Beranda</button>
+      </form>
+
+      <form id="form-register-member" style="display:none;" onsubmit="submitRegisterMember(event)">
+        <div class="ppob-field-group">
+          <label for="reg-nama">Nama Lengkap</label>
+          <input type="text" id="reg-nama" class="ppob-input-control" placeholder="Nama lengkap Anda" required>
+        </div>
+        <div class="ppob-field-group">
+          <label for="reg-no-hp">Nomor HP Aktif</label>
+          <input type="text" inputmode="numeric" id="reg-no-hp" class="ppob-input-control" placeholder="Contoh: 081234567890" required>
+        </div>
+        <div class="ppob-field-group">
+          <label for="reg-pin">Buat PIN / Kata Sandi</label>
+          <input type="password" id="reg-pin" class="ppob-input-control" placeholder="Minimal 4 karakter" required>
+        </div>
+        <button type="submit" class="ppob-btn-primary">Daftar &amp; Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="ppob-main-app" class="ppob-shell-full">
+    <div class="fixed-header d-flex align-items-center justify-content-between">
+      <div class="branding">
+        <h5>Hai, <span id="gs_nama">Member</span></h5>
+        <div class="membership-badge" onclick="tampilPanduanLevel()">
+          <i class="fa-solid fa-crown"></i> <span id="user_level">Harga normal</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-light-toggle" onclick="toggleManualLight()" title="Kecerahan">
+          <i class="fa-solid fa-sun" id="lightToggleIcon"></i>
+        </button>
+        <button type="button" class="btn-notif-top" onclick="bukaAksiGS('notif')" title="Notifikasi">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-kobodeveloper-x1">
+      <div class="kobodeveloper-box-topup" style="margin-top: 0;">
+        <div class="saldo-poin-grid">
+          <div class="kobodeveloper-sal" onclick="bukaAksiGS('deposit')">
+            <div class="d-flex align-items-center">
+              <img src="https://cdn-icons-png.flaticon.com/128/2211/2211093.png" alt="Saldo">
+              <div class="textsal"><h5>Total Saldo Kamu</h5></div>
+            </div>
+            <p id="kobodeveloper_saldo">Rp 0</p>
+          </div>
+
+          <div class="kobodeveloper-sal" onclick="tampilPanduanPoin()">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <img src="https://cdn-icons-png.flaticon.com/128/4625/4625155.png" alt="Poin">
+                <div class="textsal"><h5>Poin Agen Kamu</h5></div>
+              </div>
+              <i class="fa-regular fa-circle-question" style="font-size:12px;color:#475569;"></i>
+            </div>
+            <p id="kobodeveloper_poin">Rp 0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kobodeveloper-box-topup">
+        <div class="kobodeveloper-grid4">
+          <button type="button" class="button" onclick="bukaAksiGS('deposit')">
+            <img src="https://cdn-icons-png.flaticon.com/128/7753/7753891.png" alt="Top Up">
+            <span>+ Top Up</span>
+          </button>
+          <button type="button" class="button" onclick="bukaAksiGS('kontak')">
+            <i class="fa-brands fa-whatsapp" style="color:#2563eb;font-size:14px;"></i>
+            <span>Bantuan</span>
+          </button>
+          <button type="button" class="button" onclick="bukaAksiGS('poin')">
+            <img src="https://cdn-icons-png.flaticon.com/128/2489/2489756.png" alt="Tukar Poin">
+            <span>Tukar Poin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-2">
+      <div class="section-shell">
+        <div class="section-shell-inner">
+          <div class="kobodeveloper-grid3">
+            <button type="button" class="agen-plain-btn tone-1" onclick="bukaAksiGS('agen')">+Agen</button>
+            <button type="button" class="agen-plain-btn tone-2" onclick="bukaAksiGS('transfer')">+saldo</button>
+            <button type="button" class="agen-plain-btn tone-3" onclick="bukaAksiGS('level')">Level</button>
+            <button type="button" class="agen-plain-btn" onclick="bukaAksiGS('qris')">QRIS</button>
+            <button type="button" class="agen-plain-btn" onclick="bukaAksiGS('bank')">Bank</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-2">
+      <div class="large-banner-shell">
+        <img src="https://i.ibb.co.com/rK84ZpMM/1796118982412.jpg" alt="Banner 1" class="referral-banner-slide active">
+        <img src="https://i.ibb.co.com/XHJS6X5/1796119079923.jpg" alt="Banner 2" class="referral-banner-slide">
+        <img src="https://i.ibb.co.com/Jwg06DKt/1796119285399.jpg" alt="Banner 3" class="referral-banner-slide">
+      </div>
+    </div>
+
+    <div class="px-2">
+      <div class="large-banner-shell">
+        <p class="kobodeveloper-capt">Isi Ulang &amp; Pembayaran</p>
+        <div class="kobodeveloper-list2">
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Pulsa', ['All Operator','Telkomsel','Indosat','XL','Axis','Tri','Smartfren'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/522d4840ae76458342.png" alt="Pulsa"></div>
+            <p>Pulsa</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Paket Data', ['All Operator','Telkomsel','by.u','Indosat','XL','Axis','Tri','Smartfren'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/45a2f0141a0e987635.png" alt="Paket Data"></div>
+            <p>Paket Data</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Token PLN', ['Token PLN','Listrik'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/f866dd7116b4781553.png" alt="Token PLN"></div>
+            <p>Token PLN</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Telp & SMS', ['Telp','SMS','Nelpon'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/dcedd8191c61585825.png" alt="Telp & SMS"></div>
+            <p>Telp &amp; SMS</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('E-Wallet', ['Semua','DANA','OVO','GoPay','ShopeePay','LinkAja'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/fc02cf0eea38190896.png" alt="E-Wallet"></div>
+            <p>E-Wallet</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Game', ['Semua','Mobile Legends','Free Fire','PUBG','Genshin'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/6014fc87aa79717843.png" alt="Game"></div>
+            <p>Game</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Masa Aktif', ['Masa Aktif'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/e6a7438e4ac1375554.png" alt="Masa Aktif"></div>
+            <p>Masa Aktif</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('E-Toll', ['Semua','Brizzi','Emoney','Flazz','TapCash'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/a23928bc00bf347925.png" alt="E-Toll"></div>
+            <p>E-Toll</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Voucher', ['Semua','Google Play','Steam','Spotify','Razer'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/39de5cea521a541662.png" alt="Voucher"></div>
+            <p>Voucher</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('TV', ['Semua','K-Vision','Nex','TransVision'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/70cd7fe74824611434.png" alt="TV"></div>
+            <p>TV</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Wifi ID', ['Wifi.id'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/bcf2a10428d3338575.png" alt="Wifi ID"></div>
+            <p>Wifi ID</p>
+          </button>
+
+          <button type="button" class="button2" onclick="bukaPanelProdukPPOB('Tagihan', ['Semua','BPJS','PDAM','Listrik','PBB'])">
+            <div class="menu-icon-box"><img src="https://images.bukaolshop.com/hosting/91460/62c69738e994713193.png" alt="Tagihan"></div>
+            <p>Tagihan</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ppob-panel-overlay" onclick="tutupPanelJikaLuar(event)">
+      <div class="ppob-panel-sheet" onclick="event.stopPropagation()">
+        <div class="ppob-modal-header-sticky">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong id="ppob-modal-title" style="font-size:14.5px;color:#0f172a;">Produk</strong>
+            <button type="button" class="btn-close" onclick="tutupPanelProdukPPOB()" aria-label="Tutup"></button>
+          </div>
+
+          <div class="ppob-hp-box">
+            <i class="fa-solid fa-mobile-screen-button" style="color:#2563eb;"></i>
+            <input type="text" inputmode="numeric" id="ppob-input-tujuan" class="ppob-hp-input" placeholder="Ketik nomor HP / ID tujuan..." oninput="onInputTujuanPPOB()">
+            <span id="ppob-operator-badge" class="ppob-provider-badge">All Operator</span>
+          </div>
+
+          <div id="ppob-subcat-strip" class="ppob-subcat-strip"></div>
+        </div>
+
+        <div class="ppob-panel-scroll">
+          <div id="ppob-product-grid" class="ppob-product-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ppob-bottom-nav" aria-label="Navigasi Utama">
+      <button type="button" class="ppob-nav-btn active" onclick="bukaAksiGS('beranda')">
+        <i class="fa-solid fa-house"></i>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="ppob-nav-btn" onclick="bukaAksiGS('riwayat')">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" class="ppob-nav-btn" onclick="bukaAksiGS('rekap')">
+        <i class="fa-solid fa-store"></i>
+        <span>Rekap (saldo)</span>
+      </button>
+      <button type="button" class="ppob-nav-btn" onclick="bukaAksiGS('notif')">
+        <i class="fa-regular fa-bell"></i>
+        <span>Notifikasi</span>
+      </button>
+      <button type="button" class="ppob-nav-btn" onclick="logoutMember()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Keluar</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    const SESSION_KEY = "mitra_ppob_session_v1";
+    let currentMember = null;
+    let ppobProducts = [];
+    let activeCategory = "Pulsa";
+    let activeSubFilter = "All Operator";
+    let detectedProvider = "";
+    let lightDim = false;
+
+    function formatRupiah(val) {
+      const num = Number(String(val || 0).replace(/[^0-9]/g, "")) || 0;
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function gantiTabAuth(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tab-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-register").classList.toggle("active", !isLogin);
+      document.getElementById("form-login-member").style.display = isLogin ? "block" : "none";
+      document.getElementById("form-register-member").style.display = isLogin ? "none" : "block";
+    }
+
+    function tampilkanBerandaMember(member) {
+      currentMember = member || {};
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentMember));
+      } catch (e) {}
+
+      document.getElementById("gs_nama").textContent = currentMember.nama || "Member";
+      document.getElementById("user_level").textContent = currentMember.level || "Harga normal";
+      document.getElementById("kobodeveloper_saldo").textContent = formatRupiah(currentMember.saldo || 0);
+      document.getElementById("kobodeveloper_poin").textContent = formatRupiah(currentMember.poin || 0);
+
+      document.getElementById("ppob-auth-gate").style.display = "none";
+      document.getElementById("ppob-main-app").classList.add("active");
+    }
+
+    function logoutMember() {
+      currentMember = null;
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+      document.getElementById("ppob-main-app").classList.remove("active");
+      document.getElementById("ppob-auth-gate").style.display = "flex";
+    }
+
+    async function submitLoginMember(e) {
+      e.preventDefault();
+      const noHp = (document.getElementById("login-no-hp").value || "").trim();
+      const pin = (document.getElementById("login-pin").value || "").trim();
+
+      Swal.fire({ title: "Memeriksa Akun...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await fetch(GS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "login", no_hp: noHp, pin: pin })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.member) {
+          Swal.close();
+          tampilkanBerandaMember(data.member);
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Gagal Masuk",
+            text: (data && data.message) || "Nomor HP atau PIN tidak sesuai.",
+            confirmButtonColor: "#2563eb"
+          });
+        }
+      } catch (err) {
+        Swal.fire({
+          icon: "error",
+          title: "Koneksi Gagal",
+          text: "Tidak dapat terhubung ke Google Apps Script.",
+          confirmButtonColor: "#2563eb"
+        });
+      }
+    }
+
+    async function submitRegisterMember(e) {
+      e.preventDefault();
+      const nama = (document.getElementById("reg-nama").value || "").trim();
+      const noHp = (document.getElementById("reg-no-hp").value || "").trim();
+      const pin = (document.getElementById("reg-pin").value || "").trim();
+
+      Swal.fire({ title: "Mendaftarkan Akun...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await fetch(GS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "register", nama: nama, no_hp: noHp, pin: pin })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.member) {
+          Swal.close();
+          tampilkanBerandaMember(data.member);
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Gagal Daftar",
+            text: (data && data.message) || "Pendaftaran tidak dapat diproses.",
+            confirmButtonColor: "#2563eb"
+          });
+        }
+      } catch (err) {
+        Swal.fire({
+          icon: "error",
+          title: "Koneksi Gagal",
+          text: "Tidak dapat terhubung ke Google Apps Script.",
+          confirmButtonColor: "#2563eb"
+        });
+      }
+    }
+
+    function toggleManualLight() {
+      lightDim = !lightDim;
+      document.getElementById("auto-dimmer-overlay").style.backgroundColor = lightDim ? "rgba(0,0,0,0.28)" : "rgba(0,0,0,0)";
+      const icon = document.getElementById("lightToggleIcon");
+      if (icon) icon.className = lightDim ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    }
+
+    function deteksiOperatorNomor(raw) {
+      const clean = String(raw || "").replace(/[^0-9]/g, "");
+      if (clean.length < 4) return "";
+      const p4 = clean.slice(0, 4);
+      const telkomsel = ["0811","0812","0813","0821","0822","0823","0851","0852","0853"];
+      const indosat = ["0814","0815","0816","0855","0856","0857","0858"];
+      const xl = ["0817","0818","0819","0859","0877","0878"];
+      const axis = ["0831","0832","0833","0838"];
+      const tri = ["0895","0896","0897","0898","0899"];
+      const smartfren = ["0881","0882","0883","0884","0885","0886","0887","0888","0889"];
+
+      if (telkomsel.includes(p4)) return "Telkomsel";
+      if (indosat.includes(p4)) return "Indosat";
+      if (xl.includes(p4)) return "XL";
+      if (axis.includes(p4)) return "Axis";
+      if (tri.includes(p4)) return "Tri";
+      if (smartfren.includes(p4)) return "Smartfren";
+      return "";
+    }
+
+    async function ambilProdukGS() {
+      if (ppobProducts.length > 0) return ppobProducts;
+      try {
+        const res = await fetch(GS_URL + "?action=products");
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.products)) {
+          ppobProducts = data.products;
+        }
+      } catch (e) {}
+      return ppobProducts;
+    }
+
+    function renderSubcatStrip(subList) {
+      const strip = document.getElementById("ppob-subcat-strip");
+      strip.innerHTML = "";
+      subList.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ppob-subcat-pill" + (i === 0 ? " active" : "");
+        btn.textContent = s;
+        btn.addEventListener("click", function() {
+          activeSubFilter = s;
+          strip.querySelectorAll(".ppob-subcat-pill").forEach(el => el.classList.remove("active"));
+          btn.classList.add("active");
+          renderDaftarKartuProduk();
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    function onInputTujuanPPOB() {
+      const val = document.getElementById("ppob-input-tujuan").value;
+      const op = deteksiOperatorNomor(val);
+      detectedProvider = op;
+      const badge = document.getElementById("ppob-operator-badge");
+      if (op) {
+        badge.textContent = op;
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#15803d";
+      } else {
+        badge.textContent = "All Operator";
+        badge.style.background = "#dbeafe";
+        badge.style.color = "#1d4ed8";
+      }
+      renderDaftarKartuProduk();
+    }
+
+    function renderDaftarKartuProduk() {
+      const grid = document.getElementById("ppob-product-grid");
+      const katLower = String(activeCategory || "").toLowerCase();
+
+      let list = ppobProducts.filter(p => {
+        const k = String(p.kategori || "").toLowerCase();
+        const n = String(p.nama || "").toLowerCase();
+        return k.includes(katLower) || n.includes(katLower);
+      });
+
+      const filterKey = detectedProvider || (activeSubFilter.toLowerCase().startsWith("all") || activeSubFilter.toLowerCase() === "semua" ? "" : activeSubFilter);
+      if (filterKey) {
+        const keyLower = filterKey.toLowerCase();
+        const filtered = list.filter(p =>
+          String(p.nama || "").toLowerCase().includes(keyLower) ||
+          String(p.kode || "").toLowerCase().includes(keyLower)
+        );
+        if (filtered.length > 0) list = filtered;
+      }
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<div class="text-muted small py-3" style="grid-column:1/-1;">Belum ada produk di sheet untuk ${activeCategory}.</div>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "ppob-product-card";
+        card.innerHTML = `
+          <div>
+            <div class="ppob-prod-code">${p.kode || "PRODUK"}</div>
+            <div class="ppob-prod-name">${p.nama}</div>
+          </div>
+          <div class="ppob-prod-price">${formatRupiah(p.harga)}</div>
+        `;
+        card.addEventListener("click", function() {
+          prosesBeliKartu(String(p.kode || ""), String(p.nama || ""), Number(p.harga || 0));
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function tutupPanelProdukPPOB() {
+      document.getElementById("ppob-panel-overlay").classList.remove("show");
+    }
+
+    function tutupPanelJikaLuar(e) {
+      if (e.target && e.target.id === "ppob-panel-overlay") {
+        tutupPanelProdukPPOB();
+      }
+    }
+
+    async function bukaPanelProdukPPOB(kategori, subList) {
+      activeCategory = kategori;
+      activeSubFilter = subList[0] || "All Operator";
+      detectedProvider = "";
+      document.getElementById("ppob-modal-title").textContent = kategori;
+
+      const inputEl = document.getElementById("ppob-input-tujuan");
+      inputEl.value = "";
+      onInputTujuanPPOB();
+      renderSubcatStrip(subList);
+      document.getElementById("ppob-product-grid").innerHTML = `<div class="text-muted small py-3" style="grid-column:1/-1;">Memuat produk...</div>`;
+
+      document.getElementById("ppob-panel-overlay").classList.add("show");
+      setTimeout(() => {
+        try { inputEl.focus(); } catch (e) {}
+      }, 120);
+
+      await ambilProdukGS();
+      renderDaftarKartuProduk();
+    }
+
+    async function cekStatusAkunMember(noHp) {
+      try {
+        const res = await fetch(GS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "check_member", no_hp: noHp })
+        });
+        return await res.json();
+      } catch (e) {
+        return { ok: false, registered: false, message: "Gagal memeriksa status akun." };
+      }
+    }
+
+    async function prosesBeliKartu(kodeProduk, namaProduk, harga) {
+      const inputTujuan = document.getElementById("ppob-input-tujuan");
+      const tujuan = inputTujuan ? String(inputTujuan.value || "").trim() : "";
+
+      if (!tujuan) {
+        await Swal.fire({
+          icon: "warning",
+          title: "Tujuan Kosong",
+          text: "Masukkan nomor HP / ID tujuan terlebih dahulu di kolom input di atas.",
+          confirmButtonColor: "#2563eb"
+        });
+        return;
+      }
+
+      const memberHp = (currentMember && currentMember.no_hp) ? String(currentMember.no_hp).trim() : "";
+
+      Swal.fire({
+        title: "Mengecek Status Akun...",
+        text: "Memastikan akun member terdaftar",
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      const statusAkun = await cekStatusAkunMember(memberHp);
+      Swal.close();
+
+      if (!statusAkun || statusAkun.registered !== true) {
+        const aksiBelumDaftar = await Swal.fire({
+          icon: "warning",
+          title: "Akun Belum Terdaftar",
+          html: `<div style="font-size:12.5px;text-align:left;">
+            <div>Nomor HP <b>${memberHp || "-"}</b> terdeteksi <b>belum terdaftar</b> di sistem member.</div>
+            <div class="mt-1">Silakan daftar akun terlebih dahulu sebelum melakukan pesanan.</div>
+          </div>`,
+          showCancelButton: true,
+          confirmButtonText: "Ke Halaman Daftar",
+          cancelButtonText: "Tutup",
+          confirmButtonColor: "#2563eb"
+        });
+
+        if (aksiBelumDaftar.isConfirmed) {
+          tutupPanelProdukPPOB();
+          logoutMember();
+          gantiTabAuth("register");
+          if (memberHp) {
+            document.getElementById("reg-no-hp").value = memberHp;
+          }
+        }
+        return;
+      }
+
+      const infoMember = statusAkun.member || currentMember || {};
+      const confirm = await Swal.fire({
+        title: "Akun Terdaftar — Konfirmasi Pesanan",
+        html: `<div style="font-size:12.5px;text-align:left;">
+          <div><b>Status Akun:</b> Terdaftar (${infoMember.nama || "Member"})</div>
+          <div><b>Saldo Akun:</b> ${formatRupiah(infoMember.saldo || 0)}</div>
+          <hr class="my-2">
+          <div><b>Produk:</b> ${namaProduk} (${kodeProduk})</div>
+          <div><b>Tujuan:</b> ${tujuan} ${detectedProvider ? "(" + detectedProvider + ")" : ""}</div>
+          <div><b>Harga:</b> ${formatRupiah(harga)}</div>
+        </div>`,
+        showCancelButton: true,
+        confirmButtonText: "Bayar Sekarang",
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#2563eb"
+      });
+
+      if (!confirm.isConfirmed) return;
+
+      Swal.fire({ title: "Memproses Pesanan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await fetch(GS_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "order",
+            no_hp: memberHp,
+            kodeProduk: kodeProduk,
+            tujuan: tujuan
+          })
+        });
+        const data = await res.json();
+        if (data && data.member && data.member.saldo !== undefined) {
+          currentMember.saldo = data.member.saldo;
+          document.getElementById("kobodeveloper_saldo").textContent = formatRupiah(data.member.saldo);
+        } else if (data && data.order && data.order.sisa_saldo !== undefined) {
+          currentMember.saldo = data.order.sisa_saldo;
+          document.getElementById("kobodeveloper_saldo").textContent = formatRupiah(data.order.sisa_saldo);
+        }
+        Swal.fire({
+          icon: data.ok ? "success" : "error",
+          title: data.ok ? "Berhasil" : "Gagal",
+          text: data.message || "Permintaan diproses.",
+          confirmButtonColor: "#2563eb"
+        });
+      } catch (e) {
+        Swal.fire({ icon: "error", title: "Gagal", text: "Gagal menghubungi Google Apps Script.", confirmButtonColor: "#2563eb" });
+      }
+    }
+
+    async function bukaAksiGS(aksi) {
+      if (aksi === "beranda") return;
+      const hp = (currentMember && currentMember.no_hp) ? currentMember.no_hp : "";
+      try {
+        const res = await fetch(GS_URL + "?action=" + encodeURIComponent(aksi) + "&no_hp=" + encodeURIComponent(hp));
+        const data = await res.json();
+        Swal.fire({
+          icon: "info",
+          title: aksi.toUpperCase(),
+          text: data.message || "Terhubung ke Google Apps Script.",
+          confirmButtonColor: "#2563eb"
+        });
+      } catch (e) {
+        Swal.fire({ icon: "info", title: "Info", text: "Aksi " + aksi + " diarahkan ke Google Apps Script.", confirmButtonColor: "#2563eb" });
+      }
+    }
+
+    function tampilPanduanLevel() {
+      Swal.fire({ title: "Info Level Agen", text: "Harga khusus dan fasilitas level dikelola melalui sistem.", confirmButtonColor: "#2563eb" });
+    }
+
+    function tampilPanduanPoin() {
+      Swal.fire({ title: "Panduan Poin Agen", text: "Kumpulkan poin dari setiap transaksi yang sukses.", confirmButtonColor: "#2563eb" });
+    }
+
+    (function initApp() {
+      if ("serviceWorker" in navigator && SW_URL) {
+        navigator.serviceWorker.register(SW_URL).catch(() => {});
+      }
+
+      try {
+        const saved = localStorage.getItem(SESSION_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.no_hp) {
+            tampilkanBerandaMember(parsed);
+          }
+        }
+      } catch (e) {}
+
+      const slides = document.querySelectorAll(".referral-banner-slide");
+      let i = 0;
+      if (slides.length > 1) {
+        setInterval(() => {
+          slides[i].classList.remove("active");
+          i = (i + 1) % slides.length;
+          slides[i].classList.add("active");
+        }, 4000);
+      }
+    })();
+  </script>
+</body>
+</html>
